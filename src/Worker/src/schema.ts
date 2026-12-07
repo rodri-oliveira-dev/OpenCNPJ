@@ -50,7 +50,20 @@ export const CNPJ_RESPONSE_SCHEMA = {
       maxLength: 14,
       examples: ["41132876000179", "12ABC34501DE35"],
     },
-    razao_social: { type: "string", minLength: 0, maxLength: 200 },
+    updated_at: {
+      type: "string",
+      format: "date-time",
+      description: "Timestamp ISO 8601 da última atualização publicada da base da Receita Federal. O valor é derivado do info.json no momento da resposta e não é armazenado nos shards.",
+      minLength: 0,
+      maxLength: 40,
+      examples: ["2026-04-14T19:56:00Z"],
+    },
+    razao_social: {
+      type: "string",
+      description: "Razão social. Para empresário individual (MEI), o CPF que a Receita publica no fim do nome é removido.",
+      minLength: 0,
+      maxLength: 200,
+    },
     nome_fantasia: { type: "string", minLength: 0, maxLength: 200 },
     situacao_cadastral: {
       type: "string",
@@ -186,6 +199,10 @@ export const CNPJ_RESPONSE_SCHEMA = {
       minLength: 0,
       maxLength: 10,
       examples: ["2021-03-08", ""],
+    },
+    lgpd_anonimizado: {
+      type: "boolean",
+      description: "true quando campos pessoais deste CNPJ foram anonimizados a pedido do titular (LGPD).",
     },
     QSA: {
       type: "array",
